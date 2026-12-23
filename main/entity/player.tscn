@@ -2,12 +2,105 @@
 
 [ext_resource type="PackedScene" uid="uid://cty44efxc0l41" path="res://main/entity/character.tscn" id="1_2chs0"]
 [ext_resource type="Script" uid="uid://bpwsf35bk0m7p" path="res://main/entity/player.gd" id="2_urhld"]
+[ext_resource type="Texture2D" uid="uid://bsfbqxa6osgp1" path="res://resources/textures/characters/player_sprite_sheet_texture.png" id="3_uhj5l"]
+[ext_resource type="Script" uid="uid://byvmcfnb5x4na" path="res://main/entity/entity_def.gd" id="3_y13v6"]
+
+[sub_resource type="Resource" id="Resource_42r27"]
+script = ExtResource("3_y13v6")
+entity_id = &"player"
+
+[sub_resource type="Animation" id="Animation_uhj5l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y13v6"]
+_data = {
+&"RESET": SubResource("Animation_uhj5l")
+}
+
+[sub_resource type="Animation" id="Animation_y13v6"]
+resource_name = "idle_right"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_x53qn"]
+resource_name = "idle_right"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BodySprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6xhg0"]
+_data = {
+&"idle_down": SubResource("Animation_y13v6"),
+&"idle_up": SubResource("Animation_x53qn")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xre04"]
+size = Vector2(10, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbe37"]
+size = Vector2(10, 15)
 
 [node name="Player" unique_id=884304802 instance=ExtResource("1_2chs0")]
 script = ExtResource("2_urhld")
+def = SubResource("Resource_42r27")
 
-[node name="VisualRoot" parent="." index="0" unique_id=1492521762]
+[node name="VisualRoot" parent="." index="0" unique_id=1207752122]
 y_sort_enabled = true
+
+[node name="BodySprite" parent="VisualRoot" index="0" unique_id=1252935609]
+position = Vector2(0, -6)
+texture = ExtResource("3_uhj5l")
+offset = Vector2(0, -10)
+hframes = 8
+vframes = 4
+
+[node name="BodyAnimPlayer" parent="VisualRoot" index="1" unique_id=1291357193]
+libraries/ = SubResource("AnimationLibrary_y13v6")
+libraries/player = SubResource("AnimationLibrary_6xhg0")
 
 [node name="CenterRoot" parent="." index="1" unique_id=1300761994]
 position = Vector2(0, -6)
+
+[node name="BodyCollision" parent="." index="2" unique_id=907487140]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_xre04")
+
+[node name="CollisionShape2D" parent="SpriteArea" parent_id_path=PackedInt32Array(952995405) index="0" unique_id=1405698867]
+position = Vector2(0, -7.5)
+shape = SubResource("RectangleShape2D_xbe37")
+
+[node name="MovementComponent" parent="ComponentRoot" parent_id_path=PackedInt32Array(1144290196) index="1" unique_id=1995588133]
+movement_mode = 2

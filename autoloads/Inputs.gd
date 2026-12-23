@@ -91,8 +91,10 @@ func _input(event: InputEvent) -> void:
 				if _event.physical_keycode == event.physical_keycode:
 
 					if event.is_pressed():
+						
+						if not pressed_actions.has(action):
 
-						pressed_actions.append(action)
+							pressed_actions.append(action)
 
 					else:
 

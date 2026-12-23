@@ -1,13 +1,59 @@
 [gd_scene format=3 uid="uid://cty44efxc0l41"]
 
 [ext_resource type="Script" uid="uid://ckmk420jf8ag0" path="res://main/entity/character.gd" id="1_ksjp5"]
+[ext_resource type="Script" uid="uid://vscm3s5jvstj" path="res://main/component/movement_component.gd" id="2_f5fle"]
+[ext_resource type="Script" uid="uid://5r57vauguh3d" path="res://main/component/animation_component.gd" id="2_xbe37"]
+[ext_resource type="Script" uid="uid://doa7sys8lfo2d" path="res://main/entity_state/state_machine.gd" id="4_va6gu"]
+[ext_resource type="Script" uid="uid://f6w648dvpjp0" path="res://main/entity_state/body_idle_state.gd" id="5_3sqem"]
+[ext_resource type="Script" uid="uid://cmdn61vs7v3u3" path="res://main/entity_state/body_moving_state.gd" id="6_88q1p"]
 
-[node name="Character" type="CharacterBody2D" unique_id=884304802 node_paths=PackedStringArray("component_root")]
+[node name="Character" type="CharacterBody2D" unique_id=884304802 node_paths=PackedStringArray("body_sprite", "body_anim_player", "component_root", "state_machine")]
+collision_layer = 3
+motion_mode = 1
 script = ExtResource("1_ksjp5")
+body_sprite = NodePath("VisualRoot/BodySprite")
+body_anim_player = NodePath("VisualRoot/BodyAnimPlayer")
 component_root = NodePath("ComponentRoot")
+state_machine = NodePath("StateMachine")
 
-[node name="VisualRoot" type="Node2D" parent="." unique_id=1492521762]
+[node name="VisualRoot" type="CanvasGroup" parent="." unique_id=1207752122]
+
+[node name="BodySprite" type="Sprite2D" parent="VisualRoot" unique_id=1252935609]
+
+[node name="BodyAnimPlayer" type="AnimationPlayer" parent="VisualRoot" unique_id=1291357193]
 
 [node name="CenterRoot" type="Node2D" parent="." unique_id=1300761994]
 
+[node name="AttackRoot" type="RemoteTransform2D" parent="CenterRoot" unique_id=1907454899]
+
+[node name="BodyCollision" type="CollisionShape2D" parent="." unique_id=907487140]
+debug_color = Color(1, 0.6166667, 0, 0)
+
+[node name="SpriteArea" type="Area2D" parent="." unique_id=952995405]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpriteArea" unique_id=1405698867]
+debug_color = Color(1, 0.9333334, 0, 0)
+
 [node name="ComponentRoot" type="Node" parent="." unique_id=1144290196]
+
+[node name="AnimationComponent" type="Node" parent="ComponentRoot" unique_id=477347617]
+script = ExtResource("2_xbe37")
+
+[node name="MovementComponent" type="Node" parent="ComponentRoot" unique_id=1995588133]
+script = ExtResource("2_f5fle")
+metadata/_custom_type_script = "uid://vscm3s5jvstj"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1652065020 node_paths=PackedStringArray("initial_body_state", "body_state_root")]
+script = ExtResource("4_va6gu")
+initial_body_state = NodePath("BodyStateRoot/BodyIdleState")
+body_state_root = NodePath("BodyStateRoot")
+metadata/_custom_type_script = "uid://doa7sys8lfo2d"
+
+[node name="BodyStateRoot" type="Node" parent="StateMachine" unique_id=633290543]
+
+[node name="BodyIdleState" type="Node" parent="StateMachine/BodyStateRoot" unique_id=497488689]
+script = ExtResource("5_3sqem")
+
+[node name="BodyMovingState" type="Node" parent="StateMachine/BodyStateRoot" unique_id=164039677]
+script = ExtResource("6_88q1p")
+metadata/_custom_type_script = "uid://cmdn61vs7v3u3"

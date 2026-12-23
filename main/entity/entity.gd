@@ -1,7 +1,17 @@
 class_name Entity extends PhysicsBody2D
 
 
+@export var def: EntityDef
+
+@export var body_sprite: Sprite2D
+
+@export var body_anim_player: AnimationPlayer
+
 @export var component_root: Node
+
+@export var state_machine: StateMachine
+
+@export var face_dir:= Vector2.RIGHT
 
 
 var initialized:= false
@@ -10,6 +20,8 @@ var active:= false
 
 
 var component_registry: Dictionary[Script, Component]
+
+
 
 
 
@@ -28,6 +40,8 @@ func initialize() -> void:
 
 	component_registry.values().map(func(c): c.initialize(self))
 
+	state_machine.initialize(self)
+
 
 
 
@@ -37,6 +51,8 @@ func activate() -> void:
 
 	component_registry.values().map(func(c): c.activate())
 
+	state_machine.activate()
+
 
 
 func deactivate() -> void:
@@ -44,6 +60,8 @@ func deactivate() -> void:
 	active = false
 
 	component_registry.values().map(func(c): c.deactivate())
+
+	state_machine.deactivate()
 
 
 
