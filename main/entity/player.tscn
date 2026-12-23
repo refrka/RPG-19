@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dudh5pdojmq0r"]
+
+[ext_resource type="PackedScene" uid="uid://cty44efxc0l41" path="res://main/entity/character.tscn" id="1_2chs0"]
+[ext_resource type="Script" uid="uid://bpwsf35bk0m7p" path="res://main/entity/player.gd" id="2_urhld"]
+
+[node name="Player" unique_id=884304802 instance=ExtResource("1_2chs0")]
+script = ExtResource("2_urhld")
+
+[node name="VisualRoot" parent="." index="0" unique_id=1492521762]
+y_sort_enabled = true
+
+[node name="CenterRoot" parent="." index="1" unique_id=1300761994]
+position = Vector2(0, -6)

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cty44efxc0l41"]
+
+[ext_resource type="Script" uid="uid://ckmk420jf8ag0" path="res://main/entity/character.gd" id="1_ksjp5"]
+
+[node name="Character" type="CharacterBody2D" unique_id=884304802 node_paths=PackedStringArray("component_root")]
+script = ExtResource("1_ksjp5")
+component_root = NodePath("ComponentRoot")
+
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1492521762]
+
+[node name="CenterRoot" type="Node2D" parent="." unique_id=1300761994]
+
+[node name="ComponentRoot" type="Node" parent="." unique_id=1144290196]

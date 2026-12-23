@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d01u2bjfxo7bq"]
+
+[ext_resource type="Script" uid="uid://b62hr1j4jsr12" path="res://main/location/location.gd" id="1_2m3ta"]
+
+[node name="Location" type="Node2D" unique_id=1425926106 node_paths=PackedStringArray("entity_root")]
+script = ExtResource("1_2m3ta")
+entity_root = NodePath("YSortRoot/Entities")
+
+[node name="YSortRoot" type="Node2D" parent="." unique_id=909197234]
+y_sort_enabled = true
+
+[node name="Entities" type="Node2D" parent="YSortRoot" unique_id=675490824]
+y_sort_enabled = true

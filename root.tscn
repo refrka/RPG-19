@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dmw1lqjn1culn"]
+
+[ext_resource type="Script" uid="uid://5e5iqh3orayd" path="res://root.gd" id="1_pq8q7"]
+[ext_resource type="PackedScene" uid="uid://b74un2qvdsh40" path="res://debug_scene.tscn" id="2_pyidc"]
+[ext_resource type="PackedScene" uid="uid://dbdob7r5l8abb" path="res://main_menu.tscn" id="3_vvh5c"]
+[ext_resource type="Script" uid="uid://ddr6b6w7e0up8" path="res://main/config/input_config.gd" id="4_28aoi"]
+
+[sub_resource type="Resource" id="Resource_2m3ta"]
+script = ExtResource("4_28aoi")
+metadata/_custom_type_script = "uid://ddr6b6w7e0up8"
+
+[sub_resource type="Resource" id="Resource_28aoi"]
+script = ExtResource("4_28aoi")
+game_state = 1
+allowed_actions = Array[StringName]([&"move_up", &"move_down", &"move_left", &"move_right", &"jump"])
+metadata/_custom_type_script = "uid://ddr6b6w7e0up8"
+
+[node name="Root" type="Node" unique_id=371115507]
+script = ExtResource("1_pq8q7")
+launch_mode = 1
+launch_scenes = Dictionary[int, PackedScene]({
+0: ExtResource("3_vvh5c"),
+1: ExtResource("2_pyidc")
+})
+input_configs = Array[ExtResource("4_28aoi")]([SubResource("Resource_2m3ta"), SubResource("Resource_28aoi")])

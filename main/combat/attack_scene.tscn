@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bvo2ugkup3jql"]
+
+[node name="AttackScene" type="Node2D" unique_id=2014326233]
+
+[node name="AttackSprite" type="Sprite2D" parent="." unique_id=384175278]

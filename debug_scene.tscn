@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b74un2qvdsh40"]
+
+[ext_resource type="PackedScene" uid="uid://d01u2bjfxo7bq" path="res://main/location/location.tscn" id="1_akvua"]
+[ext_resource type="Script" uid="uid://ckg78wh6nf3tm" path="res://debug_scene.gd" id="1_lnlp5"]
+
+[node name="DebugScene" unique_id=1425926106 instance=ExtResource("1_akvua")]
+script = ExtResource("1_lnlp5")
