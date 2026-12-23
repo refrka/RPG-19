@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://57yeuhjsmrja"]
+
+[ext_resource type="Texture2D" uid="uid://d3ebdxwt30n1h" path="res://resources/textures/character_shadow_normal.png" id="1_i0q8w"]
+[ext_resource type="Script" uid="uid://dgoj71j6ldisr" path="res://main/entity/shadow_sprite.gd" id="2_4u5mb"]
+
+[node name="ShadowSprite" type="Sprite2D" unique_id=73880241]
+modulate = Color(0, 0, 0, 0.15686275)
+texture = ExtResource("1_i0q8w")
+script = ExtResource("2_4u5mb")

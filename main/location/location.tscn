@@ -6,6 +6,8 @@
 script = ExtResource("1_2m3ta")
 entity_root = NodePath("YSortRoot/Entities")
 
+[node name="Shadows" type="Node2D" parent="." unique_id=1659996831]
+
 [node name="YSortRoot" type="Node2D" parent="." unique_id=909197234]
 y_sort_enabled = true
 

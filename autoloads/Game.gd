@@ -26,9 +26,12 @@ enum State {
 @onready var main_menu_scene:= preload("res://main_menu.tscn")
 
 
+var player: Player
+
 var state: State
 
 var current_scene: Node
+
 
 
 
@@ -75,3 +78,32 @@ func load_main_menu() -> void:
 
 
 
+
+
+func hold_player() -> void:
+
+	if player.get_parent() != null and player.get_parent() != self:
+
+		player.reparent(self)
+
+
+
+
+
+func get_player() -> Player:
+
+	if not player:
+
+		player = get_tree().get_first_node_in_group("player")
+
+	if not player:
+
+		player = load("res://main/entity/player.tscn").instantiate()
+
+		add_child(player)
+
+		player.initialize()
+
+		player.hide()
+
+	return player

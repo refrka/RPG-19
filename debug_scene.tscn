@@ -2,10 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://d01u2bjfxo7bq" path="res://main/location/location.tscn" id="1_akvua"]
 [ext_resource type="Script" uid="uid://ckg78wh6nf3tm" path="res://debug_scene.gd" id="1_lnlp5"]
+[ext_resource type="PackedScene" uid="uid://57yeuhjsmrja" path="res://main/entity/shadow_sprite.tscn" id="3_32o2v"]
 [ext_resource type="PackedScene" uid="uid://dudh5pdojmq0r" path="res://main/entity/player.tscn" id="3_xre04"]
 
 [node name="DebugScene" unique_id=1425926106 instance=ExtResource("1_akvua")]
 script = ExtResource("1_lnlp5")
+
+[node name="ShadowSprite" parent="Shadows" parent_id_path=PackedInt32Array(1659996831) index="0" unique_id=73880241 node_paths=PackedStringArray("entity") instance=ExtResource("3_32o2v")]
+entity = NodePath("../../YSortRoot/Entities/Player")
 
 [node name="Player" parent="YSortRoot/Entities" parent_id_path=PackedInt32Array(675490824) index="0" unique_id=884304802 instance=ExtResource("3_xre04")]
 position = Vector2(65, 59)

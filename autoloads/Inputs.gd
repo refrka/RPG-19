@@ -46,6 +46,12 @@ func disable_action(action: StringName) -> void:
 
 
 
+func is_action_allowed(action: StringName) -> bool:
+
+	return get_allowed_actions().has(action)
+
+
+
 func get_allowed_actions() -> Array:
 
 	return current_input_config.allowed_actions + enabled_actions

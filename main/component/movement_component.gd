@@ -16,12 +16,37 @@ enum MovementMode {
 
 }
 
+
 @export var movement_mode: MovementMode
 
 var last_move_velocity:= Vector2.ZERO
 
+var gravity: float
+
+var jump_velocity: float
+
+var jumping:= false
 
 
+
+
+
+func initialize(_entity: Entity) -> void:
+
+	super(_entity)
+
+	gravity = entity.def.jump_height / (entity.def.time_to_apex * entity.def.time_to_apex)
+
+	jump_velocity = entity.def.jump_height / entity.def.time_to_apex
+
+
+
+
+func is_on_floor() -> bool:
+
+	return entity.position.y != 0.0
+
+	 
 
 
 func get_input_dir() ->  Vector2:
@@ -92,6 +117,33 @@ func _physics_process(_delta: float) -> void:
 
 	entity.velocity = last_move_velocity.move_toward(move_velocity, 20.0)
 
+	if not is_on_floor():
+
+		pass
+
+	if jumping:
+
+		jumping = false
+
+		if is_on_floor():
+
+			pass
+
 	entity.move_and_slide()
 
 	last_move_velocity = entity.velocity
+
+
+
+
+
+
+func _unhandled_input(event: InputEvent) -> void:
+
+	if not active or not movement_mode == MovementMode.INPUT:
+
+		return
+
+	if event.is_action_pressed("jump") and Inputs.is_action_allowed("jump"):
+
+		jumping = true

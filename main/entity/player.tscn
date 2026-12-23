@@ -73,7 +73,7 @@ size = Vector2(10, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xbe37"]
 size = Vector2(10, 15)
 
-[node name="Player" unique_id=884304802 instance=ExtResource("1_2chs0")]
+[node name="Player" unique_id=884304802 groups=["player"] instance=ExtResource("1_2chs0")]
 script = ExtResource("2_urhld")
 def = SubResource("Resource_42r27")
 
